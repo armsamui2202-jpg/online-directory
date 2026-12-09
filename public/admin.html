@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Control | ระบบรายชื่อออนไลน์</title><link rel="stylesheet" href="/style.css"></head>
+<body class="admin-page">
+<section id="loginPanel" class="login-screen">
+  <div class="login-card"><div class="login-mark">OD</div><span class="eyebrow">ADMIN ACCESS</span><h1>เข้าสู่ระบบผู้ดูแล</h1><p>พื้นที่นี้สำหรับผู้ดูแลระบบที่ได้รับอนุญาตเท่านั้น</p>
+  <form id="loginForm"><label>ชื่อผู้ใช้<input name="username" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้"></label><label>รหัสผ่าน<input name="password" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน"></label><button class="primary wide">เข้าสู่ระบบ</button><p class="error" id="loginError" role="alert"></p></form><a class="back-link" href="/">← กลับหน้าค้นหารายชื่อ</a></div>
+</section>
+<div id="dashboard" class="admin-shell" hidden>
+  <aside class="sidebar"><div class="side-brand"><div class="side-logo">OD</div><b>ระบบรายชื่อออนไลน์</b><small>ADMIN CONTROL</small></div>
+    <nav><a class="active" href="#manage">▤　จัดการรายชื่อ</a><a href="#manage" id="navAdd">＋　เพิ่มรายชื่อ</a><a href="#manage" id="navImport">⇧　นำเข้า / ส่งออก</a><a href="/">⌂　หน้ารายชื่อสาธารณะ</a></nav>
+    <button id="logout" class="logout">↪　ออกจากระบบ</button>
+  </aside>
+  <main class="admin-main"><header class="admin-banner"><div><span>ONLINE DIRECTORY</span><h1>ระบบจัดการรายชื่อออนไลน์</h1><p>ADMIN CONTROL PANEL</p></div><div class="banner-code">DIRECTORY<br><strong>ADMIN</strong></div></header>
+    <section id="manage" class="management"><div class="page-heading"><div><span class="eyebrow">MANAGEMENT</span><h2>จัดการรายชื่อ</h2><p>เพิ่ม แก้ไข ลบ และค้นหาข้อมูลรายชื่อ</p></div><div class="admin-status"><span class="status-dot"></span> ผู้ดูแลระบบออนไลน์</div></div>
+      <div class="toolbar"><button id="addNew" class="primary">＋ เพิ่มรายชื่อใหม่</button><label class="file-button">⇧ นำเข้า CSV<input id="importFile" type="file" accept=".csv,text/csv" hidden></label><button id="exportCsv" class="secondary">⇩ ส่งออก CSV</button><div class="table-search">⌕ <input id="adminSearch" type="search" placeholder="ค้นหาชื่อ เบอร์โทร หรือหมวดหมู่..."></div></div>
+      <section id="editor" class="editor-card" hidden><div class="editor-head"><h3 id="formTitle">เพิ่มรายชื่อใหม่</h3><button id="closeEditor" class="icon-button" type="button" aria-label="ปิด">×</button></div><form id="personForm" enctype="multipart/form-data"><input type="hidden" name="id"><div class="form-grid"><label>ชื่อ-นามสกุล *<input name="full_name" required maxlength="150"></label><label>เบอร์โทรศัพท์<input name="phone" maxlength="50"></label><label>หมวดหมู่ / หน่วยงาน<input name="category" maxlength="100" placeholder="เช่น สมาชิก / หน่วยงาน"></label><label>รูปภาพ<input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><label class="full-field">รายละเอียดเพิ่มเติม<textarea name="details" rows="3" maxlength="1000"></textarea></label></div><div class="form-actions"><button class="primary" type="submit">บันทึกข้อมูล</button><button class="secondary" id="cancelEdit" type="button">ยกเลิก</button></div><p id="formMessage" class="message" aria-live="polite"></p></form></section>
+      <section class="table-card"><div class="table-title"><h3>รายการรายชื่อทั้งหมด</h3><span id="adminCount">0 รายชื่อ</span></div><div class="table-scroll"><table><thead><tr><th>#</th><th>ชื่อ - นามสกุล</th><th>เบอร์โทรศัพท์</th><th>หมวดหมู่ / หน่วยงาน</th><th>รายละเอียด</th><th>จัดการ</th></tr></thead><tbody id="adminPeople"><tr><td colspan="6" class="empty-state">กำลังโหลดข้อมูล...</td></tr></tbody></table></div><div class="table-foot"><span id="rangeCount">แสดง 0 รายการ</span><a href="/">ดูหน้ารายชื่อสาธารณะ ↗</a></div></section>
+      <p class="privacy-note">โปรดเผยแพร่เฉพาะข้อมูลที่ได้รับอนุญาต และตรวจสอบความถูกต้องก่อนบันทึก</p>
+    </section>
+  </main>
+</div><script src="/admin.js"></script></body></html>
