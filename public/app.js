@@ -1,23 +1,5 @@
-const search = document.getElementById("search");
-const peopleEl = document.getElementById("people");
-const countEl = document.getElementById("count");
-const emptyEl = document.getElementById("empty");
-let timer;
-async function loadPeople() {
-  const q = search.value.trim();
-  const res = await fetch("/api/people?q=" + encodeURIComponent(q));
-  const people = await res.json();
-  countEl.textContent = `${people.length} รายชื่อ`;
-  peopleEl.innerHTML = "";
-  emptyEl.hidden = people.length !== 0;
-  people.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "person";
-    const avatar = p.photo ? `<img class="avatar" src="${p.photo}" alt="">` : `<div class="avatar">${escapeHtml((p.full_name||"?").slice(0,1))}</div>`;
-    card.innerHTML = `${avatar}<div><h3>${escapeHtml(p.full_name)}</h3>${p.phone ? `<p>โทร. ${escapeHtml(p.phone)}</p>` : ""}${p.category ? `<span class="tag">${escapeHtml(p.category)}</span>` : ""}${p.details ? `<p>${escapeHtml(p.details)}</p>` : ""}</div>`;
-    peopleEl.appendChild(card);
-  });
-}
-function escapeHtml(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(loadPeople,180);});
-loadPeople();
+const grid=document.getElementById('peopleGrid'), count=document.getElementById('resultCount'), search=document.getElementById('searchInput');let allPeople=[],category='ทั้งหมด';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){try{const r=await fetch('/api/people');if(!r.ok)throw Error('โหลดข้อมูลไม่สำเร็จ');allPeople=await r.json();render();}catch(e){grid.innerHTML='<div class="empty">ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่</div>';count.textContent='';}}
+function render(){let q=search.value.trim().toLowerCase();let rows=allPeople.filter(p=>(category==='ทั้งหมด'||p.category===category)&&[p.code,p.full_name,p.nickname,p.phone,p.unit,p.category].some(v=>String(v||'').toLowerCase().includes(q)));if(document.getElementById('sortSelect').value==='name')rows.sort((a,b)=>(a.full_name||'').localeCompare(b.full_name||'','th'));else rows.sort((a,b)=>(a.code||'').localeCompare(b.code||'','th',{numeric:true}));count.textContent=`พบข้อมูล ${rows.length} รายการ`;if(!rows.length){grid.innerHTML='<div class="empty">ไม่พบรายชื่อที่ค้นหา</div>';return;}grid.innerHTML=rows.map(p=>`<article class="person-card"><div class="avatar">${p.photo?`<img src="${esc(p.photo)}" alt="รูป ${esc(p.full_name)}">`:esc((p.full_name||'?').trim().charAt(0))}</div><div class="person-info"><span class="code-tag">${esc(p.code||p.category||'RVR TAPEE')}</span><h3>${esc(p.full_name)}</h3><div class="nickname">${p.nickname?'นามเรียกขาน : '+esc(p.nickname):''}</div><div class="person-meta">${p.unit?'สังกัด : '+esc(p.unit):''}${p.position?' · '+esc(p.position):''}</div><span class="status ${p.status==='สแตนบาย'?'standby':''}">${esc(p.status||'พร้อมปฏิบัติงาน')}</span><div class="contact-row">${p.phone?`<a class="contact" href="tel:${esc(p.phone)}">☎ ${esc(p.phone)}</a>`:''}${p.line_id?`<a class="contact line" href="https://line.me/R/ti/p/~${encodeURIComponent(p.line_id)}" target="_blank" rel="noopener">LINE</a>`:''}</div></div></article>`).join('');}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();render();});search.addEventListener('input',render);document.getElementById('sortSelect').addEventListener('change',render);document.getElementById('categoryChips').addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(!b)return;category=b.dataset.category;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x===b));render();});load();

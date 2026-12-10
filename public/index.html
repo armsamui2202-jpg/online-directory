@@ -1,19 +1,6 @@
-<!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ระบบรายชื่อออนไลน์</title><link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header class="top"><div class="brand"><div class="mark">OD</div><div><b>ระบบรายชื่อออนไลน์</b><small>ONLINE DIRECTORY</small></div></div><a class="admin-link" href="/admin.html">ผู้ดูแลระบบ</a></header>
-<main class="wrap">
-  <section class="intro"><span class="eyebrow">DIRECTORY</span><h1>ค้นหารายชื่อ</h1><p>ค้นหาข้อมูลรายชื่อได้จากชื่อ เบอร์โทรศัพท์ หรือหมวดหมู่</p>
-    <div class="search"><span>⌕</span><input id="search" placeholder="พิมพ์ชื่อหรือเบอร์โทรศัพท์..." autocomplete="off"></div>
-  </section>
-  <div class="result-head"><b>รายชื่อทั้งหมด</b><span id="count">กำลังโหลด...</span></div>
-  <section id="people" class="people"></section>
-  <p id="empty" class="empty" hidden>ไม่พบรายชื่อที่ค้นหา</p>
-</main>
-<footer>ระบบรายชื่อออนไลน์</footer>
-<script src="/app.js"></script>
-</body></html>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ระบบค้นหารายชื่อบุคลากร RVR TAPEE"><title>ONLINE DIRECTORY | RVR TAPEE</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brandmark">RVR</span><span><b>ONLINE DIRECTORY</b><small>ระบบค้นหารายชื่อบุคลากร · RVR TAPEE</small></span></a><nav><a class="active" href="/">หน้าแรก</a><a href="#directory">ค้นหารายชื่อ</a><a href="#about">เกี่ยวกับ</a><a class="admin-link" href="/admin.html">เข้าสู่ระบบ Admin</a></nav></header>
+<section class="hero"><div class="hero-inner"><span class="eyebrow">RESCUE VOLUNTEER REPORT</span><h1>ค้นหารายชื่อบุคลากร</h1><p>ค้นหาสมาชิก RVR TAPEE ได้อย่างรวดเร็ว ทุกที่ ทุกเวลา</p><form id="searchForm" class="searchbar"><span>⌕</span><input id="searchInput" placeholder="ค้นหาชื่อ, นามเรียกขาน, รหัส TAPEE หรือหน่วยงาน..."><button>ค้นหา</button></form><div class="hero-note">✓ ดูรายชื่อได้โดยไม่ต้องสมัครสมาชิก</div></div></section>
+<main id="directory" class="container"><div class="section-head"><div><span class="eyebrow green">DIRECTORY</span><h2>รายชื่อบุคลากร</h2><p id="resultCount">กำลังโหลดข้อมูล...</p></div><select id="sortSelect" aria-label="เรียงรายชื่อ"><option value="code">เรียงตามรหัส TAPEE</option><option value="name">เรียงตามชื่อ</option></select></div>
+<div class="chips" id="categoryChips"><button class="chip selected" data-category="ทั้งหมด">ทั้งหมด</button><button class="chip" data-category="อาสาดับเพลิง">อาสาดับเพลิง</button><button class="chip" data-category="กู้ภัย">กู้ภัย</button><button class="chip" data-category="อาสาแจ้งเหตุ">อาสาแจ้งเหตุ</button><button class="chip" data-category="ตอบโต้ภัยพิบัติ">ตอบโต้ภัยพิบัติ</button></div><div id="peopleGrid" class="people-grid"><div class="empty">กำลังโหลดรายชื่อ...</div></div></main>
+<section id="about" class="features"><div><b>⌕</b><strong>ค้นหารวดเร็ว</strong><span>ค้นหาด้วยชื่อและรหัส</span></div><div><b>♧</b><strong>ข้อมูลบุคลากร</strong><span>แสดงหน่วยและสถานะ</span></div><div><b>☎</b><strong>ติดต่อสะดวก</strong><span>โทรหรือ LINE ได้ทันที</span></div><div><b>▣</b><strong>ปลอดภัย</strong><span>จัดการข้อมูลผ่าน Admin</span></div></section><footer>© RVR TAPEE · ONLINE DIRECTORY <span>ระบบรายชื่อบุคลากร</span></footer><script src="/app.js"></script></body></html>
